@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>La mia auto</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#08090a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="La mia auto">
+<style>
+@font-face{font-family:"Saira Condensed";font-weight:500;font-display:swap;src:url(saira-500.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:600;font-display:swap;src:url(saira-600.woff2) format("woff2")}
+@font-face{font-family:"Saira Condensed";font-weight:700;font-display:swap;src:url(saira-700.woff2) format("woff2")}
+:root{color-scheme:dark;--bg:#08090a;--ink:#f1f3f5;--dim:#a3a9b0;--card:#171a1d;--line:#2a2e33;--red:#ff4a50;--fill:#b3141b}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.35 "Saira Condensed","Arial Narrow",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+main{max-width:560px;margin:auto;min-height:100vh;min-height:100dvh;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 100px)}
+section{display:grid;gap:18px;align-content:start}
+h1{margin:0;font-size:34px;line-height:1.05;font-weight:700}h2{margin:12px 0 0;font-size:23px;line-height:1.1;font-weight:600}
+p{margin:0;color:var(--dim)}
+button,.btn{font:600 19px/1.1 "Saira Condensed","Arial Narrow",sans-serif;color:var(--ink);background:var(--card);border:0;min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:disabled,.btn:not([href]){opacity:.45;cursor:default}
+.main{background:var(--fill);color:#fff}
+.big{min-height:64px;font-size:24px}
+input{font:500 19px "Saira Condensed","Arial Narrow",sans-serif;color:var(--ink);background:var(--card);border:1px solid #5a6168;border-radius:0;min-height:50px;width:100%;padding:0 14px;-webkit-appearance:none;appearance:none;text-align:left}
+input::placeholder{color:#8a9199}input::-webkit-date-and-time-value{text-align:left}
+label{display:grid;gap:6px;color:var(--dim)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.half{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#hero{position:relative;height:min(41vh,330px);margin:calc((env(safe-area-inset-top) + 16px)*-1) -18px 0;overflow:hidden}
+#hero svg{position:absolute;inset:0;width:100%;height:100%}#mark{position:absolute;left:18px;top:calc(env(safe-area-inset-top) + 20px);width:110px;font-size:26px;line-height:1;font-weight:700}#hero #mark svg{position:static;display:block;width:40px;height:24px;margin-bottom:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;width:100%;text-align:left;background:none;padding:12px 0;border-bottom:1px solid var(--line);min-height:72px;justify-content:normal}
+.row b{font-size:23px;font-weight:600;line-height:1.1}.row small{grid-column:1;font-size:16px;color:var(--dim);font-weight:500}
+.row strong{grid-column:2;grid-row:1/3;text-align:right;font-size:25px;font-weight:600;line-height:1.05;white-space:pre-line}.row .q{font-size:19px;color:var(--dim)}.row .hot{color:var(--red)}
+.num{font-size:58px;font-weight:700;line-height:.95}.num small{font-size:22px;color:var(--dim);font-weight:500}
+nav{position:fixed;z-index:2;left:0;right:0;bottom:0;background:#0f1113;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:auto}
+nav button{display:grid;justify-items:center;align-content:center;gap:4px;background:none;min-height:64px;padding:0;font-size:15px;color:var(--dim)}nav svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+nav button[aria-current]{color:#fff;box-shadow:inset 0 3px var(--fill)}
+.waze{background:#33ccff;color:#08090a}.gm{background:var(--ink);color:#08090a}
+.off{display:grid;gap:6px;padding:18px;background:var(--card)}.off b{font-size:24px;line-height:1.1}
+dialog{width:100%;max-width:560px;margin:auto auto 0;border:0;padding:22px 18px calc(env(safe-area-inset-bottom) + 22px);background:#101214;color:var(--ink);max-height:92vh}dialog::backdrop{background:#000b}
+dialog form{display:grid;gap:16px}dialog h2{margin:0;font-size:28px}
+#msg{position:fixed;z-index:9;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 80px);max-width:524px;margin:auto;background:var(--ink);color:#08090a;padding:6px 6px 6px 16px;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px}#msg button{background:none;color:#8d0d13;min-height:44px}
+#state{padding:12px 14px;background:#33161a;color:#fff;margin-bottom:calc(env(safe-area-inset-top) + 34px)}
+.err{color:var(--red)}
+</style></head><body>
+<main>
+<p id="state" role="status" hidden></p>
+<section id="auto">
+<div id="hero"><svg viewBox="0 0 390 320" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Auto argento vista dall’alto"><path fill="#c9ced3" d="M196 0h20L62 320H42zM234 0h20L100 320H80z"/><path fill="#e3131b" d="M272 0h118v90L279 320H118z"/><g transform="translate(270 178) rotate(26) scale(1.9)"><rect x="-37" y="-29" width="8" height="24" rx="3" fill="#1a1d20"/><rect x="29" y="-29" width="8" height="24" rx="3" fill="#1a1d20"/><rect x="-37" y="29" width="8" height="24" rx="3" fill="#1a1d20"/><rect x="29" y="29" width="8" height="24" rx="3" fill="#1a1d20"/>
+<path d="M-33-38Q-31-66 0-68Q31-66 33-38V46Q32 66 0 67Q-32 66-33 46z" fill="#c9ced3"/><path d="M0-68Q31-66 33-38V46Q32 66 0 67z" fill="#aab0b7"/><path d="M-25-24Q0-37 25-24L20-6Q0-13-20-6z" fill="#14171a"/><path d="M-20 38Q0 43 20 38L24 52Q0 59-24 52z" fill="#14171a"/><path d="M-28-18L-23-3V34L-28 44zM28-18L23-3V34L28 44z" fill="#14171a"/><path d="M-6-67h12L4-34H-4z" fill="#e3131b"/><path d="M-30-50l12-10-3 9zM30-50L18-60l3 9z" fill="#fff"/><path d="M-30 56l12 7-2-6zM30 56l-12 7 2-6z" fill="#e3131b"/></g></svg><div id="mark"><svg viewBox="0 0 40 24" aria-hidden="true"><path fill="#c9ced3" d="M8 0h5L5 24H0zM18 0h5L15 24h-5z"/><path fill="#e3131b" d="M28 0h12L32 24H20z"/></svg>La mia auto</div></div>
+<h1>Dov’è la mia auto</h1>
+<a class="btn main big" target="_blank" rel="noopener" href="https://maps.apple.com/place?place-id=parked-car">Portami all’auto</a>
+<p>Apre in Mappe l’ultimo parcheggio salvato sull’iPhone.</p>
+<form id="pf"><label for="pn">Piano o posto</label><div class="two" style="margin-top:6px"><input id="pn" maxlength="80" autocomplete="off" placeholder="Per esempio: piano −2, fila C"><button class="save">Salva</button></div></form>
+<div class="two" id="pw" hidden><p id="ps"></p><button id="pc" class="save">Cancella</button></div>
+<h2>Prossima scadenza</h2><div id="nextd"></div>
+</section>
+<section id="scadenze" hidden>
+<h1>Scadenze e km</h1>
+<div><div class="num"><span id="kmn">–</span> <small>km</small></div><p id="kmd">Nessun chilometraggio inserito</p></div>
+<button id="addkm" class="main save">Aggiorna i km</button>
+<div id="dl"></div>
+<p>Tocca una voce per inserire o cambiare la data. Quando l’hai fatta, metti la scadenza successiva. L’app per ora non manda notifiche.</p>
+<h2>Registro km</h2><div id="kl"></div><button id="more" hidden>Mostra tutti</button>
+<h2>I tuoi dati</h2><p>Sono salvati solo su questo iPhone. Se elimini l’app si perdono: ogni tanto salvane una copia.</p>
+<div class="half"><button id="ex">Salva una copia</button><button id="im">Ripristina copia</button></div><input id="file" type="file" accept=".json,application/json" hidden aria-label="Copia da ripristinare">
+</section>
+<section id="naviga" hidden>
+<h1>Dove andiamo?</h1>
+<label for="to">Indirizzo o luogo<input id="to" maxlength="200" autocomplete="off" enterkeyhint="done" placeholder="Via, città o nome del posto"></label>
+<div class="half"><a class="btn big waze" id="wz" target="_blank" rel="noopener">Waze</a><a class="btn big gm" id="gm" target="_blank" rel="noopener">Google Maps</a></div>
+<p>Google Maps mostra percorso e km prima di partire. Waze apre la ricerca: scegli il posto e vedi i suoi. Il confronto dei km qui dentro non c’è ancora.</p>
+<h2>Ultime mete</h2><div id="ml"></div>
+<div class="off"><b>Invio allo schermo dell’auto</b><p>Non collegato. Si attiverà con la nostra schermata in auto.</p></div>
+</section>
+<section id="luci" hidden>
+<h1>Luci</h1>
+<div class="off"><b>Luci ambiente</b><p>Non collegato. Il kit LED non è ancora montato.</p></div>
+<div class="off"><b>Cielo stellato</b><p>Non collegato. Le fibre ottiche non sono ancora montate.</p></div>
+<p>I comandi per colori e luminosità arriveranno qui dopo il montaggio, se le centraline si possono comandare.</p>
+</section>
+</main>
+<nav aria-label="Sezioni"><div>
+<button data-t="auto"><svg viewBox="0 0 24 24"><path d="M4 16v-4l2-6h12l2 6v4zM4 12h16M6 16v2.5M18 16v2.5"/></svg>Auto</button>
+<button data-t="scadenze"><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M8 3v4M16 3v4"/></svg>Scadenze</button>
+<button data-t="naviga"><svg viewBox="0 0 24 24"><path d="M12 3l7 18-7-4-7 4z"/></svg>Naviga</button>
+<button data-t="luci"><svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.500 2.500M15.500 15.500L18 18M18 6l-2.500 2.500M8.500 15.500L6 18"/></svg>Luci</button>
+</div></nav>
+<dialog id="dlg" aria-labelledby="dt"><form id="df" novalidate><h2 id="dt"></h2>
+<label id="lg">Data<input id="fd" type="date"></label>
+<label id="lk"><span id="lkt"></span><input id="fk" inputmode="numeric" autocomplete="off" maxlength="9"></label>
+<p id="fe" class="err" role="alert" hidden></p>
+<div class="half"><button type="button" id="fx">Annulla</button><button class="main save">Salva</button></div>
+<button type="button" id="fr" class="save">Togli questa scadenza</button></form></dialog>
+<div id="msg" role="status" hidden><span></span><button hidden>Annulla</button></div>
+<script>{
+const $=i=>document.getElementById(i);
+const V=[['bollo','Bollo'],['revisione','Revisione'],['assicurazione','Assicurazione'],['tagliando','Tagliando',1],['gomme','Cambio gomme',1]];
+const TABS=['auto','scadenze','naviga','luci'];
+let db=null,A={},K=[],M=[],ready={},all=false,open=null,tm;
+const nf=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.');
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const okd=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+const utc=s=>{const[y,m,d]=s.split('-');return Date.UTC(y,m-1,d)};
+const left=s=>Math.round((utc(s)-utc(iso(new Date)))/864e5);
+const show=s=>new Date(utc(s)).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const km=()=>K[0]?K[0].km:null;
+function say(t,undo){const m=$('msg'),b=m.lastElementChild;m.firstElementChild.textContent=t;b.hidden=!undo;b.onclick=()=>{m.hidden=true;undo&&undo()};m.hidden=false;clearTimeout(tm);tm=setTimeout(()=>m.hidden=true,undo?7000:3500)}
+// ogni salvataggio passa da qui: "Salvato" compare solo dopo la conferma dell'archivio
+async function put(f,ok,undo){try{await f();if(ok)say(ok,undo);return true}catch(e){say(e&&e.code=='quota_exceeded'?'Archivio pieno: non salvato':'Non salvato. Riprova');return false}}
+function status(d){ // quanto manca: per data, per km, il più urgente dei due
+ if(!d||(!okd(d.data)&&!d.km))return null;
+ const o=[];
+ if(okd(d.data)){const n=left(d.data);o.push({u:n,hot:n<=30,t:n<0?'In ritardo di\n'+(-n==1?'1 giorno':nf(-n)+' giorni'):n==0?'Oggi':n==1?'Domani':nf(n)+'\ngiorni'})}
+ if(d.km&&km()!=null){const n=d.km-km();o.push({u:n/40,hot:n<=1000,t:n<0?'Oltre di\n'+nf(-n)+' km':nf(n)+'\nkm'})}
+ return o.sort((a,b)=>a.u-b.u)[0]||{u:1e9,hot:false,t:'Inserisci\ni km',q:1}}
+function item(v,f){const d=A[v[0]],s=status(d),b=el('button','row save');b.id='v-'+v[0]+(f||'');
+ b.append(el('b','',v[1]),el('small','',d?[okd(d.data)&&show(d.data),d.km&&'a '+nf(d.km)+' km'].filter(Boolean).join(' o ')||'Da inserire':'Da inserire'),el('strong',s?s.hot?'hot':s.q?'q':'':'q',s?s.t:'Inserisci'));
+ b.onclick=()=>sheet(v[0]);return b}
+function draw(){
+ const f=document.activeElement&&document.activeElement.id,wait=!ready.auto||!ready.km;
+ $('dl').replaceChildren(...V.map(v=>item(v)));
+ const n=V.map(v=>[v,status(A[v[0]])]).filter(x=>x[1]).sort((a,b)=>a[1].u-b[1].u)[0];
+ if(n)$('nextd').replaceChildren(item(n[0],'-n'));
+ else if(wait)$('nextd').replaceChildren(el('p','','Dati non ancora disponibili'));
+ else{const b=el('button','','Inserisci la prima scadenza');b.id='first';b.style.width='100%';b.onclick=()=>go('scadenze');$('nextd').replaceChildren(b)}
+ $('kmn').textContent=km()==null?'–':nf(km());
+ $('kmd').textContent=K[0]?'Letti il '+show(K[0].data):ready.km?'Nessun chilometraggio inserito':'Dati non ancora disponibili';
+ $('kl').replaceChildren(...(all?K:K.slice(0,5)).map((k,i)=>{const r=el('div','row'),x=el('button','save','Elimina');x.id='k-'+k.id;x.style.cssText='grid-column:2;grid-row:1/3';x.setAttribute('aria-label','Elimina '+nf(k.km)+' km');
+  x.onclick=()=>{const{id,...o}=k;put(()=>db.doc('km/'+id).delete(),'Lettura eliminata',()=>put(()=>db.doc('km/'+id).set(o),'Lettura ripristinata'))};
+  const pr=K[i+1],df=pr?k.km-pr.km:0;r.append(el('b','',nf(k.km)+' km'),el('small','',show(k.data)+(df>0?', +'+nf(df)+' km':'')),x);return r}));
+ if(!K.length)$('kl').append(el('p','','Qui resta lo storico dei km che inserisci.'));
+ $('more').hidden=all||K.length<=5;
+ $('ml').replaceChildren(...M.slice(0,6).map(m=>{const b=el('button','row',null);b.id='m-'+m.id;b.append(el('b','',m.nome),el('strong','q','Usa'));b.lastChild.style.gridRow='1';b.onclick=()=>{$('to').value=m.nome;links();$('to').scrollIntoView({block:'center'})};return b}));
+ if(!M.length)$('ml').append(el('p','','Le mete che apri compaiono qui.'));
+ const p=A.parcheggio;$('pw').hidden=!p;if(p){const t=new Date(p.quando);$('ps').textContent='';$('ps').append(Object.assign(el('b','',p.nota),{style:'color:var(--ink);font-size:23px'}),el('br'),'Scritto il '+t.toLocaleDateString('it-IT',{day:'numeric',month:'long'})+' alle '+p2(t.getHours())+':'+p2(t.getMinutes()))}
+ lock();if(f&&$(f)&&document.activeElement!==$(f))$(f).focus({preventScroll:true})}
+const lock=()=>{const off=!db||!ready.auto||!ready.km;document.querySelectorAll('.save').forEach(b=>b.disabled=off)};
+const num=s=>/^\d+$/.test(s=s.replace(/[.\s]/g,''))?+s:s?NaN:null;
+function sheet(k,vals){const v=V.find(x=>x[0]==k),d=A[k]||{};open=k;
+ $('dt').textContent=v?v[1]:'Aggiorna i km';$('lk').hidden=!!v&&!v[2];$('lkt').textContent=v?'Oppure a quanti km':'Km sul cruscotto';
+ $('lg').firstChild.data=v?'Data di scadenza':'Data della lettura';
+ $('fd').value=vals?vals[0]:v?d.data||'':iso(new Date);$('fk').value=vals?vals[1]:v&&d.km?nf(d.km):'';$('fk').placeholder=km()!=null?'Ultimi: '+nf(km()):'';
+ $('fr').hidden=!v||!A[k];$('fe').hidden=true;if(!$('dlg').open)$('dlg').showModal()}
+const bad=t=>{$('fe').textContent=t;$('fe').hidden=false};
+$('df').onsubmit=async e=>{e.preventDefault();const k=open,d=$('fd').value,n=$('lk').hidden?null:num($('fk').value);
+ if(Number.isNaN(n)||n>2e6)return bad('Scrivi i km solo con i numeri.');
+ let f;
+ if(k=='km'){if(n==null)return bad('Scrivi i km che leggi sul cruscotto.');if(!okd(d))return bad('Scegli la data.');if(left(d)>0)return bad('La data della lettura è nel futuro.');
+  const lo=K.find(x=>x.data<d),hi=[...K].reverse().find(x=>x.data>d);
+  if(lo&&n<lo.km)return bad('Il '+show(lo.data)+' erano già '+nf(lo.km)+' km. Controlla il numero, o elimina la lettura sbagliata.');
+  if(hi&&n>hi.km)return bad('Il '+show(hi.data)+' erano '+nf(hi.km)+' km, meno di così. Controlla numero e data.');
+  f=()=>db.collection('km').add({data:d,km:n,ora:Date.now()})}
+ else{if(!okd(d)&&!n)return bad('Inserisci '+($('lk').hidden?'la data.':'la data o i km.'));f=()=>db.doc('auto/'+k).set({data:d||null,km:n||null})}
+ const b=e.submitter||$('df').querySelector('.main');b.disabled=true;const ok=await put(f,'Salvato');b.disabled=false;if(ok)$('dlg').close();else bad('Non salvato. Riprova.')};
+$('df').oninput=()=>$('fe').hidden=true;
+$('fx').onclick=()=>$('dlg').close();
+$('fr').onclick=async()=>{const k=open,o={...A[k]};if(await put(()=>db.doc('auto/'+k).delete(),'Scadenza tolta',()=>put(()=>db.doc('auto/'+k).set(o),'Scadenza ripristinata')))$('dlg').close()};
+$('addkm').onclick=()=>sheet('km');$('more').onclick=()=>{all=true;draw()};
+$('pf').onsubmit=async e=>{e.preventDefault();const t=$('pn').value.trim();if(!t)return $('pn').focus();if(await put(()=>db.doc('auto/parcheggio').set({nota:t,quando:Date.now()}),'Posto salvato')){$('pn').value='';$('pn').blur()}};
+$('pc').onclick=()=>{const o={...A.parcheggio};put(()=>db.doc('auto/parcheggio').delete(),'Nota cancellata',()=>put(()=>db.doc('auto/parcheggio').set(o),'Nota ripristinata'))};
+function links(){const t=$('to').value.trim(),q=encodeURIComponent(t);for(const[i,u]of[['wz','https://waze.com/ul?q='+q],['gm','https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+q]])t?$(i).href=u:$(i).removeAttribute('href')}
+$('to').oninput=links;
+for(const i of['wz','gm'])$(i).addEventListener('click',()=>{const t=$('to').value.trim();if(!t||!db||!ready.mete)return;const o=M.find(m=>m.nome.toLowerCase()==t.toLowerCase());put(()=>(o?db.doc('mete/'+o.id):db.collection('mete').doc()).set({nome:t,quando:Date.now()}));if(!o&&M.length>=20)put(()=>db.doc('mete/'+M[M.length-1].id).delete())});
+function tab(){const h=location.hash.slice(1),t=TABS.includes(h)?h:'auto';for(const x of TABS)$(x).hidden=x!=t;document.querySelectorAll('nav button').forEach(b=>b.dataset.t==t?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+const go=t=>{location.hash=t;tab()};
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));addEventListener('hashchange',tab);
+document.addEventListener('visibilitychange',()=>document.hidden||draw()); // i giorni si ricalcolano quando riapri l'app
+const note=t=>{$('state').textContent=t||'';$('state').hidden=!t};
+// archivio locale: un solo oggetto {percorso: dati} in localStorage, niente server
+const KEY='la-mia-auto.v1',subs=[];
+const read=()=>JSON.parse(localStorage.getItem(KEY)||'{}');
+const write=o=>{localStorage.setItem(KEY,JSON.stringify(o));subs.forEach(f=>f())};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const ref=p=>({set:async d=>{const o=read();o[p]=d;write(o)},delete:async()=>{const o=read();delete o[p];write(o)}});
+const local={doc:ref,collection:c=>({doc:i=>ref(c+'/'+(i||uid())),add:d=>ref(c+'/'+uid()).set(d)})};
+const list=(o,c)=>Object.keys(o).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),...o[k]}));
+function load(){const o=read();
+ A=Object.fromEntries(list(o,'auto').map(({id,...d})=>[id,d]));
+ K=list(o,'km').filter(k=>okd(k.data)&&k.km>=0).sort((x,y)=>y.data.localeCompare(x.data)||y.km-x.km);
+ M=list(o,'mete').filter(m=>m.nome).sort((x,y)=>y.quando-x.quando);draw()}
+const int=n=>Number.isInteger(n)&&n>=0&&n<=2e6;
+function check(j){ // accetta solo copie fatte da questa app
+ if(!j||j.app!='la-mia-auto'||!j.dati||typeof j.dati!='object')return null;const o={};
+ for(const[k,d]of Object.entries(j.dati)){if(!d||typeof d!='object'||!/^(auto|km|mete)\/[\w-]{1,60}$/.test(k))return null;
+  if(k=='auto/parcheggio'){if(typeof d.nota!='string'||!(d.quando>0))return null;o[k]={nota:d.nota.slice(0,80),quando:d.quando}}
+  else if(k.startsWith('auto/')){if((d.data!=null&&!okd(d.data))||(d.km!=null&&!int(d.km)))return null;o[k]={data:d.data||null,km:d.km||null}}
+  else if(k.startsWith('km/')){if(!okd(d.data)||!int(d.km))return null;o[k]={data:d.data,km:d.km,ora:+d.ora||0}}
+  else{if(typeof d.nome!='string'||!d.nome)return null;o[k]={nome:d.nome.slice(0,200),quando:+d.quando||0}}}
+ return o}
+$('ex').onclick=async()=>{const name='la-mia-auto-'+iso(new Date)+'.json',f=new File([JSON.stringify({app:'la-mia-auto',versione:1,dati:read()},null,1)],name,{type:'application/json'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]})}catch(e){if(e.name!='AbortError')say('Copia non riuscita. Riprova')}return}
+ const a=el('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
+$('im').onclick=()=>$('file').click();
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o=null;try{o=check(JSON.parse(await f.text()))}catch(x){}
+ if(!o)return say('Questo file non è una copia dell’app');const old=read();put(async()=>write(o),'Copia ripristinata',()=>put(async()=>write(old),'Dati di prima rimessi'))};
+$('to').value='';links();tab();
+try{subs.push(load);read();db=local;ready={auto:1,km:1,mete:1};load()}catch(e){db=null;draw();note('Su questo iPhone non riesco a leggere i dati salvati.')}
+addEventListener('storage',e=>e.key==KEY&&load());
+if(!(navigator.standalone||matchMedia('(display-mode:standalone)').matches))note('Per installarla: in Safari tocca Condividi, poi “Aggiungi alla schermata Home”. Inserisci i dati dopo, dall’icona: quelli scritti qui non passano nell’app.');
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>
